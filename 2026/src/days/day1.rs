@@ -10,20 +10,19 @@ pub fn solve(input: &str) {
   }
 
   // sorted by frequency
-  let mut sorted: Vec<(&i32, &i32)> = count.iter().collect();
-  sorted.sort_by(|a, b| b.1.cmp(a.1));
+  let mut sorted: Vec<(i32, i32)> = count.into_iter().collect();
+  sorted.sort_by(|a, b| b.1.cmp(&a.1));
 
   let top_three: i32 = sorted.iter()
     .take(3)
-    .map(|(num, _)| **num)
+    .map(|(num, _)| *num)
     .product();
 
   let least_three: i32 = sorted.iter()
     .rev()
     .take(3)
-    .map(|(num, _)| **num)
+    .map(|(num, _)| *num)
     .product();
-
 
   println!("Part 1: {}", top_three);
   println!("Part 2: {}", least_three);
