@@ -9,7 +9,7 @@ fn main() {
     let day: u8 = std::env::args().nth(1).unwrap().parse().expect("Invalid day");
     let filename = std::env::args().nth(2).unwrap_or("-".to_string());
     let input = match aoc2026::read_input(&filename) {
-        Ok(content) => content,
+        Ok(content) => content.trim().to_string(),
         Err(err) => {
             eprintln!("Error reading input: {}", err);
             std::process::exit(1);
