@@ -4,9 +4,7 @@ pub fn solve(input: &str) {
 }
 
 fn part1(input: &str) {
-  let sum: usize = input.lines()
-    .map(|line| instructions(line))
-    .sum();
+  let sum: usize = input.lines().map(instructions).sum();
 
   println!("Part1: {}", sum);
 }
@@ -19,7 +17,8 @@ fn part2(input: &str) {
 
 fn instructions(line: &str) -> usize {
   for size in 1..line.len() {
-    if is_eligible(line, size) {
+    let bytes = line.as_bytes();
+    if is_eligible(bytes, size) {
       return size;
     }
   }
@@ -27,11 +26,11 @@ fn instructions(line: &str) -> usize {
   return line.len();
 }
 
-fn is_eligible(line: &str, batch: usize) -> bool {
+fn is_eligible(line: &[u8], batch: usize) -> bool {
   for i in 0..batch {
     let mut prev = '?';
     for start in 0..line.len()/batch+1 {
-      let char = line.chars().nth(start * batch + i).unwrap_or('?');
+      let char = *line.get(start * batch + i).unwrap_or(&b'?') as char;
 
       if char == '?' {
         continue
