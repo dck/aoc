@@ -1,12 +1,14 @@
 pub mod day1;
 pub mod day2;
 pub mod day3;
+pub mod day4;
 
 pub fn get_solver(day: u8) -> Option<fn(&str)> {
     match day {
         1 => Some(crate::days::day1::solve),
         2 => Some(crate::days::day2::solve),
         3 => Some(crate::days::day3::solve),
+        4 => Some(crate::days::day4::solve),
         _ => None,
     }
 }
