@@ -14,11 +14,7 @@ impl Operation {
     fn apply(&self, value: u64) -> u64 {
         match self {
             Operation::Append(digit) => {
-                if value == 0 {
-                    *digit
-                } else {
-                    value * 10 + digit
-                }
+              value * 10 + digit
             }
             Operation::Multiply(factor) => value * factor,
             Operation::Divide(divisor) => value / divisor,
@@ -32,9 +28,7 @@ impl Operation {
                 octal_str.parse::<u64>().unwrap_or(value)
             }
             Operation::Backspace => {
-                let mut value_str = value.to_string();
-                value_str.pop();
-                value_str.parse::<u64>().unwrap_or(value)
+              if value < 10 { value } else { value / 10 }
             }
         }
     }
@@ -54,10 +48,13 @@ pub fn solve(input: &str) {
         let divisor = inner[1..].parse::<u64>().unwrap();
         Operation::Divide(divisor)
     } else if inner.contains("->") {
-        let parts: Vec<&str> = inner.split("->").collect();
-        let from = parts[0].parse::<u64>().unwrap();
-        let to = parts[1].parse::<u64>().unwrap();
+      if let Some((from_str, to_str)) = inner.split_once("->") {
+        let from = from_str.parse::<u64>().unwrap();
+        let to = to_str.parse::<u64>().unwrap();
         Operation::Replace(from, to)
+      } else {
+        panic!("Invalid replace operation: {}", inner);
+      }
     } else {
         let digit = inner.parse::<u64>().unwrap();
         Operation::Append(digit)
@@ -70,13 +67,13 @@ pub fn solve(input: &str) {
 }
 
 
-fn part1(commands: &Vec<Operation>) {
+fn part1(commands: &[Operation]) {
   let mut results = HashSet::new();
   backtrack1(commands, 3, &mut results, 0);
   println!("{:?}", results.iter().sum::<u64>());
 }
 
-fn part2(commands: &Vec<Operation>) {
+fn part2(commands: &[Operation]) {
   let mut results = HashSet::new();
   backtrack2(commands, &mut results, 0);
   println!("{:?}", results.iter().sum::<u64>());
